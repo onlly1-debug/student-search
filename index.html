@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>學生查詢系統</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: sans-serif; text-align:center; padding:40px; }
+input { padding:12px; font-size:18px; width:220px; border-radius:8px; }
+button { padding:12px 24px; font-size:18px; margin-top:10px; border-radius:8px; }
+.result { margin-top:25px; font-size:22px; }
+</style>
+</head>
+<body>
+
+<h2>🎓 學生查詢系統</h2>
+
+<input id="name" placeholder="請輸入姓名"><br>
+<button onclick="search()">🔍 查詢</button>
+
+<div class="result" id="result"></div>
+
+<script>
+const data = {
+  "請之後由我幫你替換成正式資料": {"seat":1,"id":"112001"}
+};
+
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function search() {
+    const name = document.getElementById("name").value.trim();
+    const hash = await sha256(name);
+    const res = data[hash];
+
+    document.getElementById("result").innerHTML = res ?
+        `座號：${res.seat}<br>學號：${res.id}` :
+        "查無此人";
+}
+</script>
+
+</body>
+</html>
